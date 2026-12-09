@@ -89,6 +89,20 @@ docker run --rm \
 
 The package must be public. The repository clone still has to supply `data/penguins.csv`.
 
+## Cloud execution
+
+The pipeline was run on an Amazon Linux 2023 `t3.micro` instance in `us-east-1`, using an AWS Learner Lab account. Docker was installed on the instance, the repository was cloned, and the image was built there. The published `1.0.0` tag was built on an Apple Silicon Mac, so the Intel instance could not run that tag.
+
+The container was started with `--rm`. After it exited, these files were still on the instance disk:
+
+- `output/penguins_cleaned.csv`
+- `output/penguins_summary.csv`
+- `output/run_metrics.json`
+
+The metrics file recorded 344 records read, 2 rejected, 342 cleaned records written, and 5 summary groups. The instance was terminated afterward so it would not keep spending the lab budget. A stopped Learner Lab instance starts again at the next lab session.
+
+![EC2 output after the container exited](evidence/cloud_excecution.png)
+
 ## Credits
 
 Penguin observations are from the Palmer Station Long Term Ecological Research program. The simplified table is distributed by the palmerpenguins package:
